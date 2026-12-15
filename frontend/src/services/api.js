@@ -1,6 +1,24 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://course-enrollment-management-system-it5m.onrender.com/api';
+const PRODUCTION_API_URL = 'https://course-enrollment-management-system-it5m.onrender.com/api';
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+
+// Vite embeds VITE_* values at build time. Ignore a stale local override in
+// production so a misconfigured Vercel variable cannot send users to localhost.
+const isLocalApiUrl = (value) => {
+  if (!value) return false;
+  try {
+    const hostname = new URL(value).hostname.toLowerCase();
+    return hostname === 'localhost' || hostname.endsWith('.localhost') ||
+      /^127(?:\.\d{1,3}){3}$/.test(hostname) || hostname === '::1' || hostname === '[::1]';
+  } catch {
+    return true;
+  }
+};
+
+const API_BASE_URL = import.meta.env.PROD && isLocalApiUrl(configuredApiUrl)
+  ? PRODUCTION_API_URL
+  : (configuredApiUrl || PRODUCTION_API_URL).replace(/\/+$/, '');
 const api = axios.create({
   baseURL: API_BASE_URL,
   headers: {
