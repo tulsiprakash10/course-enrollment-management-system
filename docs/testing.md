@@ -2,6 +2,8 @@
 
 Automated tests are implemented in `backend/tests/api.test.js` using Node's built-in `node:test` runner and `node:assert/strict`. An importable Postman collection is also provided at `Course_Enrollment_System.postman_collection.json`.
 
+**Production API Base URL:** `https://course-enrollment-management-system-it5m.onrender.com/api` (Render). The automated test suite runs against an isolated local test server and temporary JSON data; it does not modify or test production data. The Postman collection defaults to the production API base URL. **LOCAL DEVELOPMENT API Base URL:** `http://localhost:5000/api`.
+
 ## Documented API Test Cases
 
 | # | Test Case Name | Method & Endpoint | Input | Expected Result | Actual Result |

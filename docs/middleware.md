@@ -2,6 +2,8 @@
 
 Express middleware functions process requests sequentially before reaching route controllers and handle errors centrally after routes.
 
+**Production API Base URL:** `https://course-enrollment-management-system-it5m.onrender.com/api` (Render). **LOCAL DEVELOPMENT API Base URL:** `http://localhost:5000/api`.
+
 ## Implemented Middleware
 
 1. **Logging Middleware (`backend/middleware/logger.js`)**

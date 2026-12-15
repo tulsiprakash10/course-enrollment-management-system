@@ -2,6 +2,8 @@
 
 This document traces a protected student enrollment request (`POST /api/enrollments`) from the React UI to JSON file persistence and back.
 
+**Production API Base URL:** `https://course-enrollment-management-system-it5m.onrender.com/api` (Render). The frontend uses this base for deployed enrollment requests. **LOCAL DEVELOPMENT API Base URL:** `http://localhost:5000/api`.
+
 ## Flowchart
 
 ```text

@@ -3,6 +3,8 @@
 ## Project Overview
 The **Course Enrollment Management System** (Problem Statement 22) is a full-stack web application built with **React + Vite** on the frontend and **Node.js + Express** on the backend, using **JSON file storage** (`backend/data/*.json`) for persistence.
 
+**Deployed production API Base URL:** `https://course-enrollment-management-system-it5m.onrender.com/api` (Render). **LOCAL DEVELOPMENT API Base URL:** `http://localhost:5000/api`.
+
 ## Likely Viva Questions & Answers
 
 **1. Why did you use Express middleware?**  

@@ -1,5 +1,7 @@
 # Authentication and Authorization
 
+The production authentication endpoints use the Render API base URL `https://course-enrollment-management-system-it5m.onrender.com/api` (for example, `POST /auth/register`). **LOCAL DEVELOPMENT API Base URL:** `http://localhost:5000/api`.
+
 ## 1. Student Registration (`POST /api/auth/register`)
 1. `validateRegister` verifies `name` (>= 2 chars), valid `email`, and `password` (>= 6 chars).
 2. `authController.register` checks `users.json` for an existing account with the normalized lowercase email (`409 Conflict` if found).

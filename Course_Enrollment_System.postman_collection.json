@@ -6,7 +6,7 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:5000", "type": "string" },
+    { "key": "apiBaseUrl", "value": "https://course-enrollment-management-system-it5m.onrender.com/api", "type": "string" },
     { "key": "studentToken", "value": "", "type": "string" },
     { "key": "adminToken", "value": "", "type": "string" },
     { "key": "courseId", "value": "", "type": "string" },
@@ -38,7 +38,7 @@
               "mode": "raw",
               "raw": "{\n  \"name\": \"Rohan Patel\",\n  \"email\": \"rohan@student.edu\",\n  \"password\": \"Student@123\"\n}"
             },
-            "url": "{{baseUrl}}/api/auth/register"
+            "url": "{{apiBaseUrl}}/auth/register"
           }
         },
         {
@@ -63,7 +63,7 @@
               "mode": "raw",
               "raw": "{\n  \"email\": \"rohan@student.edu\",\n  \"password\": \"Student@123\"\n}"
             },
-            "url": "{{baseUrl}}/api/auth/login"
+            "url": "{{apiBaseUrl}}/auth/login"
           }
         },
         {
@@ -88,7 +88,7 @@
               "mode": "raw",
               "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@123456\"\n}"
             },
-            "url": "{{baseUrl}}/api/auth/login"
+            "url": "{{apiBaseUrl}}/auth/login"
           }
         },
         {
@@ -100,7 +100,7 @@
               "mode": "raw",
               "raw": "{\n  \"email\": \"rohan@student.edu\",\n  \"password\": \"WrongPassword\"\n}"
             },
-            "url": "{{baseUrl}}/api/auth/login"
+            "url": "{{apiBaseUrl}}/auth/login"
           }
         },
         {
@@ -108,7 +108,7 @@
           "request": {
             "method": "GET",
             "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
-            "url": "{{baseUrl}}/api/auth/me"
+            "url": "{{apiBaseUrl}}/auth/me"
           }
         },
         {
@@ -116,7 +116,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/auth/me"
+            "url": "{{apiBaseUrl}}/auth/me"
           }
         }
       ]
@@ -149,7 +149,7 @@
               "mode": "raw",
               "raw": "{\n  \"title\": \"Full Stack Web Development\",\n  \"description\": \"Build modern web applications with React, Node.js, Express, and MongoDB.\",\n  \"instructor\": \"Prof. Ananya Kulkarni\",\n  \"duration\": \"12 weeks\",\n  \"category\": \"Web Development\",\n  \"capacity\": 30\n}"
             },
-            "url": "{{baseUrl}}/api/courses"
+            "url": "{{apiBaseUrl}}/courses"
           }
         },
         {
@@ -164,7 +164,7 @@
               "mode": "raw",
               "raw": "{\n  \"title\": \"Unauthorized Course\",\n  \"description\": \"Should be rejected with 403.\",\n  \"instructor\": \"Test\",\n  \"duration\": \"4 weeks\",\n  \"category\": \"General\",\n  \"capacity\": 10\n}"
             },
-            "url": "{{baseUrl}}/api/courses"
+            "url": "{{apiBaseUrl}}/courses"
           }
         },
         {
@@ -172,7 +172,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/courses"
+            "url": "{{apiBaseUrl}}/courses"
           }
         },
         {
@@ -180,7 +180,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/courses/{{courseId}}"
+            "url": "{{apiBaseUrl}}/courses/{{courseId}}"
           }
         },
         {
@@ -188,7 +188,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/courses/invalid-id-123"
+            "url": "{{apiBaseUrl}}/courses/invalid-id-123"
           }
         },
         {
@@ -203,7 +203,7 @@
               "mode": "raw",
               "raw": "{\n  \"duration\": \"14 weeks\",\n  \"capacity\": 40\n}"
             },
-            "url": "{{baseUrl}}/api/courses/{{courseId}}"
+            "url": "{{apiBaseUrl}}/courses/{{courseId}}"
           }
         },
         {
@@ -211,7 +211,7 @@
           "request": {
             "method": "DELETE",
             "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
-            "url": "{{baseUrl}}/api/courses/{{courseId}}"
+            "url": "{{apiBaseUrl}}/courses/{{courseId}}"
           }
         }
       ]
@@ -244,7 +244,7 @@
               "mode": "raw",
               "raw": "{\n  \"courseId\": \"{{courseId}}\"\n}"
             },
-            "url": "{{baseUrl}}/api/enrollments"
+            "url": "{{apiBaseUrl}}/enrollments"
           }
         },
         {
@@ -259,7 +259,7 @@
               "mode": "raw",
               "raw": "{\n  \"courseId\": \"{{courseId}}\"\n}"
             },
-            "url": "{{baseUrl}}/api/enrollments"
+            "url": "{{apiBaseUrl}}/enrollments"
           }
         },
         {
@@ -267,7 +267,7 @@
           "request": {
             "method": "GET",
             "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
-            "url": "{{baseUrl}}/api/enrollments/my"
+            "url": "{{apiBaseUrl}}/enrollments/my"
           }
         },
         {
@@ -275,7 +275,7 @@
           "request": {
             "method": "GET",
             "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
-            "url": "{{baseUrl}}/api/enrollments"
+            "url": "{{apiBaseUrl}}/enrollments"
           }
         },
         {
@@ -283,7 +283,7 @@
           "request": {
             "method": "DELETE",
             "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
-            "url": "{{baseUrl}}/api/enrollments/{{enrollmentId}}"
+            "url": "{{apiBaseUrl}}/enrollments/{{enrollmentId}}"
           }
         }
       ]

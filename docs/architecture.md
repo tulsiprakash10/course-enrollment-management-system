@@ -7,6 +7,9 @@
 
 The application follows a layered client-server architecture:
 
+**Production API Base URL:** `https://course-enrollment-management-system-it5m.onrender.com/api`
+The deployed Express backend is hosted on Render. **LOCAL DEVELOPMENT API Base URL:** `http://localhost:5000/api`.
+
 ```text
 React Frontend (Vite)
   │  (Axios HTTP + JWT Bearer Token)

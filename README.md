@@ -5,6 +5,10 @@
 
 A full-stack Course Enrollment Management System built with **Node.js**, **Express.js**, **JSON File Storage**, and **React.js (Vite)**. Students can browse available courses, search/filter courses, view course details, enroll in courses, and cancel their enrollments. Administrators can manage courses (CRUD), monitor seat capacity, and view/manage all student enrollment records.
 
+**Production backend:** [https://course-enrollment-management-system-it5m.onrender.com](https://course-enrollment-management-system-it5m.onrender.com)
+
+**Production API Base URL:** `https://course-enrollment-management-system-it5m.onrender.com/api`
+
 ---
 
 ## Features
@@ -161,7 +165,7 @@ cd backend
 npm install
 ```
 
-Create `backend/.env` from `backend/.env.example`:
+Create `backend/.env` from `backend/.env.example` for **LOCAL DEVELOPMENT**:
 ```env
 PORT=5000
 JWT_SECRET=your_secret_key
@@ -193,7 +197,7 @@ cd frontend
 npm install
 ```
 
-Create `frontend/.env` from `frontend/.env.example`:
+Create `frontend/.env` for **LOCAL DEVELOPMENT** (override the production value from `.env.example`):
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
@@ -246,7 +250,8 @@ Initialize a Git repository at the project root, verify `.env` is ignored by `.g
 
 ### 3. Frontend (Vercel)
 - Import the GitHub repository with Root Directory `frontend` and Framework Preset `Vite` (`frontend/vercel.json` handles React Router SPA rewrites).
-- Set `VITE_API_URL=https://<your-render-backend>.onrender.com/api`.
+- Set the production environment variable `VITE_API_URL=https://course-enrollment-management-system-it5m.onrender.com/api`.
+- The frontend uses this centralized API base URL for authentication, courses, and enrollment requests.
 
 ---
 
